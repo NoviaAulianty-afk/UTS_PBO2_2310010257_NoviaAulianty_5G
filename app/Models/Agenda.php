@@ -8,10 +8,11 @@ class Agenda extends Model
 {
     protected $table = 'agenda';
     protected $primaryKey = 'id';
-    public $timestamps = true; 
+    public $timestamps = true;
 
     protected $fillable = [
         'judul',
-        'keterangan'
+        'keterangan',
+        'is_done'
     ];
 }

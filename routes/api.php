@@ -2,7 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AgendaController; // ✅ tambahkan baris ini
+use App\Http\Controllers\AgendaController; 
 
 /*
 |--------------------------------------------------------------------------
@@ -21,4 +21,6 @@ Route::get('/agenda', [AgendaController::class, 'index']);
 Route::get('/agenda/{id}', [AgendaController::class, 'show']);   
 Route::post('/agenda', [AgendaController::class, 'store']);      
 Route::put('/agenda/{id}', [AgendaController::class, 'update']); 
+Route::patch('/agenda/{id}', [AgendaController::class, 'update']); 
 Route::delete('/agenda/{id}', [AgendaController::class, 'destroy']);
+

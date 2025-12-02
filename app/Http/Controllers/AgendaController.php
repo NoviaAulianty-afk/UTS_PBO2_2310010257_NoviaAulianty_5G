@@ -23,18 +23,33 @@ class AgendaController extends Controller
 
     public function store(Request $request)
     {
-        $agenda = Agenda::create($request->all());
-        return response()->json($agenda, 201);
+    $data = $request->all();
+
+    if ($request->has('is_done')) {
+        // ubah string "true"/"false"/"1"/"0" jadi boolean
+        $data['is_done'] = filter_var($request->is_done, FILTER_VALIDATE_BOOLEAN);
+    }
+
+    $agenda = Agenda::create($data);
+    return response()->json($agenda, 201);
     }
 
     public function update(Request $request, $id)
     {
-        $agenda = Agenda::find($id);
-        if (!$agenda) {
-            return response()->json(['message' => 'Data tidak ditemukan'], 404);
-        }
-        $agenda->update($request->all());
-        return response()->json($agenda);
+    $agenda = Agenda::find($id);
+    if (!$agenda) {
+        return response()->json(['message' => 'Data tidak ditemukan'], 404);
+    }
+
+    $data = $request->all();
+
+    if ($request->has('is_done')) {
+        // supaya tidak error walaupun Postman kirim "true"
+        $data['is_done'] = filter_var($request->is_done, FILTER_VALIDATE_BOOLEAN);
+    }
+
+    $agenda->update($data);
+    return response()->json($agenda);
     }
 
     public function destroy($id)
